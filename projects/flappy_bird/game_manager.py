@@ -27,8 +27,14 @@ class GameManager:
         self._score = 0
 
         self._bird = Bird(100, 280)
-        self._pipe_pairs: List[PipePair] = []
         self._ground = ScrollingGround(scroll_speed=120.0)
+        self._pipe_pairs: List[PipePair] = [self._create_pipe_pair()]
+
+    def _create_pipe_pair(self):
+        return PipePair(
+            horizontal_position=600.0,
+            ground_top=self._screen.get_height() - self._ground.grounds_height,
+        )
 
     def run(self):
         self._running = True
@@ -62,6 +68,12 @@ class GameManager:
             return
         self._bird.update(delta_time)
         self._ground.update(delta_time)
+        for pipe_pair in self._pipe_pairs:
+            pipe_pair.update(delta_time)
+        self._pipe_pairs = [
+            pipe_pair for pipe_pair in self._pipe_pairs
+            if not pipe_pair.is_off_screen()
+        ]
         self.collision_check()
 
     def collision_check(self):
@@ -75,6 +87,8 @@ class GameManager:
 
     def render(self):
         self._screen.fill((135, 206, 235))
+        for pipe_pair in self._pipe_pairs:
+            pipe_pair.draw(self._screen)
         self._bird.draw(self._screen)
         self._ground.draw(self._screen)
         if self._state == GameState.Game_Over:
@@ -94,5 +108,6 @@ class GameManager:
         self._bird.reset()
         self._ground.reset()
         self._pipe_pairs.clear()
+        self._pipe_pairs.append(self._create_pipe_pair())
         self._score = 0
         self._state = GameState.Playing
