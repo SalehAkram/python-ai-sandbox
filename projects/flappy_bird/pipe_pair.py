@@ -44,8 +44,8 @@ class PipePair:
 
     def _load_images(self):
         image_path = (
-            Path(__file__).resolve().parent
-            / "assets" / "images" / "pipes" / "pipe.png"
+                Path(__file__).resolve().parent
+                / "assets" / "images" / "pipes" / "pipe.png"
         )
         source = pygame.image.load(str(image_path)).convert_alpha()
         # Ignore faint pixels outside the pipe when removing empty margins.
@@ -84,5 +84,6 @@ class PipePair:
             ), (0, rim_height))
         return image
 
-
-
+    def bird_collision(self, bird_collision_bound):
+        return (self._upper_collision_bound.colliderect(bird_collision_bound)
+                or self._lower_collision_bound.colliderect(bird_collision_bound))

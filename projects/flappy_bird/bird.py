@@ -29,9 +29,18 @@ class Bird:
         visible_bounds = self._animation_frames[self._current_frame_index].get_bounding_rect()
         return self._position_y + visible_bounds.bottom
 
-    def die(self, ground_top):
-        visible_bounds = self._animation_frames[self._current_frame_index].get_bounding_rect()
-        self._position_y = ground_top - visible_bounds.bottom
+    @property
+    def collision_bound(self):
+        return self._collision_bound
+
+    def die(self, ground_top=None):
+        if ground_top is not None:
+            visible_bounds = (
+                self._animation_frames[self._current_frame_index]
+                .get_bounding_rect()
+            )
+            self._position_y = ground_top - visible_bounds.bottom
+
         self._vertical_velocity = 0.0
         self._sync_collision_bound()
 

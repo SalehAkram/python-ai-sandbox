@@ -81,6 +81,12 @@ class GameManager:
             ground_top = self._screen.get_height() - self._ground.grounds_height
             self._bird.die(ground_top)
             self._state = GameState.Game_Over
+            return
+        for pipe_pair in self._pipe_pairs:
+            if pipe_pair.bird_collision(self._bird.collision_bound):
+                self._bird.die()
+                self._state = GameState.Game_Over
+                return
 
     def collision_bird_ground(self):
         return self._bird.birds_bottom >= self._screen.get_height() - self._ground.grounds_height
